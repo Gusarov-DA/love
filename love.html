@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Приглашение на свидание</title>
+    <style>
+        /* Сбрасываем стандартные отступы */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #0b0b1a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* Анимированный градиентный фон — тренд 2026 */
+            background: linear-gradient(145deg, #0b0b1a 0%, #1a0a2e 40%, #2d1b4e 100%);
+            animation: gradientShift 12s ease infinite;
+            background-size: 300% 300%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Эффект "падающих звезд" (звездопад) — очень романтично */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #ddd, transparent),
+                radial-gradient(1px 1px at 200px 60px, #fff, transparent),
+                radial-gradient(1px 1px at 300px 100px, #eee, transparent),
+                radial-gradient(2px 2px at 400px 20px, #fff, transparent),
+                radial-gradient(1px 1px at 500px 80px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 600px 40px, #eee, transparent),
+                radial-gradient(2px 2px at 700px 90px, #fff, transparent),
+                radial-gradient(1px 1px at 800px 30px, rgba(255,255,255,0.5), transparent);
+            background-size: 200px 100px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* Главная карточка-конверт */
+        .invitation {
+            position: relative;
+            z-index: 1;
+            max-width: 420px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 40px 30px 35px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .invitation:hover {
+            transform: scale(1.01);
+        }
+
+        /* Иконка-конверт или сердечко (эмодзи как тренд) */
+        .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            display: block;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Главный заголовок — неон */
+        h1 {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f797ff 0%, #ffd3a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 40px rgba(247, 151, 255, 0.2);
+        }
+
+        .subhead {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            font-weight: 300;
+        }
+
+        /* Разделительная линия (стильная) */
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(247, 151, 255, 0.6), transparent);
+            margin: 0 auto 28px auto;
+            border-radius: 2px;
+        }
+
+        /* Основной текст события */
+        .event-details {
+            margin-bottom: 30px;
+        }
+
+        .event-name {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.3px;
+            margin-bottom: 16px;
+        }
+
+        .event-name span {
+            background: linear-gradient(135deg, #ffb3a5, #ff8a9b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Блок с временем и местом — как карточки */
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 60px;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .info-item .emoji {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-item .text {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .info-item .text strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .info-item .text .highlight-time {
+            color: #ffd3a5;
+            font-weight: 600;
+        }
+
+        .info-item .text .highlight-place {
+            color: #b8a5ff;
+            font-weight: 500;
+        }
+
+        /* P.S. стилизованный */
+        .ps {
+            margin: 24px 0 28px 0;
+            padding: 16px 18px;
+            background: rgba(255, 215, 150, 0.05);
+            border-radius: 20px;
+            border-left: 3px solid rgba(255, 215, 150, 0.3);
+        }
+
+        .ps p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            letter-spacing: 0.2px;
+        }
+
+        .ps p span {
+            color: #ffb78c;
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        /* Кнопка подтверждения — главный CTA */
+        .btn-confirm {
+            display: inline-block;
+            width: 100%;
+            padding: 18px 20px;
+            background: linear-gradient(135deg, #f797ff 0%, #b8a5ff 100%);
+            color: #0b0b1a;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(247, 151, 255, 0.25);
+            margin-top: 6px;
+        }
+
+        .btn-confirm:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 15px rgba(247, 151, 255, 0.15);
+        }
+
+        /* Эффект после нажатия (скрыт изначально) */
+        .hidden-message {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 150, 0.15);
+            animation: fadeSlideUp 0.5s ease;
+        }
+
+        .hidden-message.show {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden-message p {
+            color: #ffd3a5;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .hidden-message .sub {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* Мелкий футер */
+        .footer-note {
+            margin-top: 24px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Адаптив для маленьких экранов */
+        @media (max-width: 480px) {
+            .invitation {
+                padding: 30px 20px 25px;
+                border-radius: 28px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            .event-name {
+                font-size: 19px;
+            }
+            .info-item .text {
+                font-size: 14px;
+            }
+            .btn-confirm {
+                font-size: 16px;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation">
+
+        <!-- Анимированная иконка -->
+        <span class="icon">💌</span>
+
+        <!-- Заголовок -->
+        <h1>Приглашение<br>на свидание</h1>
+        <div class="subhead">• официальное •</div>
+
+        <div class="divider"></div>
+
+        <!-- Детали -->
+        <div class="event-details">
+            <div class="event-name">
+                🎬 <span>Кинотеатр на крыше</span>
+            </div>
+
+            <div class="info-grid">
+                <!-- Время -->
+                <div class="info-item">
+                    <span class="emoji">⏰</span>
+                    <span class="text"><strong>Начало:</strong> <span class="highlight-time">23:30</span></span>
+                </div>
+                <!-- Место -->
+                <div class="info-item">
+                    <span class="emoji">📍</span>
+                    <span class="text"><strong>Место:</strong> <span class="highlight-place">Павловский тракт 313Б</span><br>кинотеатр <strong>«Где небо»</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- P.S. -->
+        <div class="ps">
+            <p>🌸 <span>P.S.</span> Оденься теплее — ночью может быть холодно,<br>я буду ждать тебя с горячим чаем ☕</p>
+        </div>
+
+        <!-- Кнопка -->
+        <button class="btn-confirm" onclick="showReply()">✨ Я приду! ✨</button>
+
+        <!-- Скрытое сообщение, которое появляется после нажатия -->
+        <div id="replyMessage" class="hidden-message">
+            <p>❤️‍🔥 Ура! Жду с нетерпением!</p>
+            <div class="sub">Скинь мне скрин этого сообщения 😉</div>
+        </div>
+
+        <div class="footer-note">
+            ★ сделано специально для тебя ★
+        </div>
+
+    </div>
+
+    <script>
+        function showReply() {
+            const msg = document.getElementById('replyMessage');
+            msg.classList.add('show');
+            // Прокручиваем к сообщению, чтобы было видно
+            msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+
+</body>
+</html>
